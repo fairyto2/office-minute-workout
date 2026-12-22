@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09131e">
+  <title>工位提肛 · 工位一分钟</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="training.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="training" aria-label="工位一分钟节拍训练">
+    <header class="training-header">
+      <h1><span class="status-dot"></span>工位提肛 · 工位一分钟</h1>
+      <span class="clock"><span id="time">00:00</span> / 01:00</span>
+    </header>
+
+    <nav class="stages" aria-label="训练关卡">
+      <button class="stage stage-one current" type="button" data-stage="0" aria-current="step">
+        <span class="stage-track"><span></span></span><span>01 双臀夹紧</span>
+      </button>
+      <button class="stage stage-two" type="button" data-stage="1">
+        <span class="stage-track"><span></span></span><span>02 左右交替</span>
+      </button>
+      <button class="stage stage-three" type="button" data-stage="2">
+        <span class="stage-track"><span></span></span><span>03 变奏</span>
+      </button>
+    </nav>
+
+    <section class="exercise" aria-label="当前训练动作">
+      <div id="stage-badge" class="stage-badge">第 1 关 · 双臀夹紧</div>
+      <div class="counter">
+        <div id="counter-ring" class="counter-ring"></div>
+        <span id="count">000</span><span class="counter-total">/ 100</span>
+      </div>
+      <h2 id="action">准备开始</h2>
+      <div id="pattern" class="pattern" aria-label="动作顺序"></div>
+    </section>
+
+    <section class="rhythm" aria-label="左右臀部节拍轨道">
+      <div class="lane-titles"><span class="left-color">L 左臀</span><span class="right-color">R 右臀</span></div>
+      <div class="rhythm-board" id="rhythm-board">
+        <div class="lane lane-left" id="lane-left"><div class="lane-marks"></div><div class="hit-target"></div></div>
+        <div class="lane lane-right" id="lane-right"><div class="lane-marks"></div><div class="hit-target"></div></div>
+        <div class="hit-line"></div>
+        <button class="play-overlay" id="play-overlay" type="button" aria-label="开始训练">
+          <span class="big-play"></span>
+          <span id="overlay-label" class="overlay-label">开始训练</span>
+        </button>
+      </div>
+      <p class="rhythm-instruction">色块碰线时，夹紧并轻抬对应侧臀部</p>
+    </section>
+
+    <section class="posture" aria-label="坐姿夹臀示意">
+      <canvas id="posture" width="720" height="480" aria-label="坐在办公椅上的人物，蓝色代表左臀，绿色代表右臀" role="img"></canvas>
+      <div class="muscle-status" aria-label="当前臀部状态">
+        <div class="muscle muscle-left" id="left-status">L 左臀</div>
+        <div class="muscle muscle-right" id="right-status">R 右臀</div>
+      </div>
+    </section>
+
+    <footer class="training-footer">
+      <p class="legend"><span>蓝色夹左臀</span> · <span>绿色夹右臀</span> · 双色一起夹</p>
+      <p class="details">坐姿夹臀 / 100 拍 / 120 BPM</p>
+      <div class="player">
+        <input id="seek" class="seek" type="range" min="0" max="60" step="0.01" value="0" aria-label="训练进度">
+        <div class="player-controls">
+          <button type="button" id="play" class="control play-control" aria-label="开始训练"><span class="control-icon play-icon"></span></button>
+          <button type="button" id="reset" class="control" aria-label="重新开始"><span class="control-icon reset-icon">↻</span></button>
+          <span class="player-time"><span id="player-time">00:00</span>/01:00</span>
+          <label class="rate-control" aria-label="播放速度"><select id="rate" aria-label="播放速度"><option value="0.75">0.75×</option><option value="1" selected>倍速</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+          <button type="button" id="mute" class="control" aria-label="关闭节拍声" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
+          <button type="button" id="fullscreen" class="control" aria-label="全屏显示"><span class="fullscreen-icon" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
